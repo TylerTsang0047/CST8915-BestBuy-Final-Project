@@ -1,0 +1,4 @@
+flask
+pymongo
+azure-servicebus
+azure-storage-blob

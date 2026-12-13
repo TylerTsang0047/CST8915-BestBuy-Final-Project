@@ -1,0 +1,29 @@
+services:
+
+  order-service:
+    build:
+      context: ./order-service
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "5001:5000"
+
+  fulfillment-service:
+    build:
+      context: ./fulfillment-service
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "5002:5000"
+
+  store-web:
+    build:
+      context: ./store-web
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - order-service
+      - fulfillment-service
