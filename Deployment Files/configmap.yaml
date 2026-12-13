@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bestbuy-config
+  namespace: bestbuy
+data:
+  SERVICE_BUS_QUEUE_NAME: "order-queue"
+  MONGODB_DATABASE: "bestbuy"
+  MONGODB_COLLECTION: "orders"
+  STORAGE_CONTAINER: "analytics"
