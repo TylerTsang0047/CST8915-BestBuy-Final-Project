@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Best Buy Employee Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>BEST BUY</h1>
+    <nav>
+        <a href="/">Store</a>
+        <a href="/admin.html">Employee Dashboard</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Employee Order Dashboard</h2>
+
+    <button onclick="loadOrders()">Refresh Orders</button>
+    <button onclick="exportOrders()">Export Analytics Data</button>
+
+    <p id="message" role="status"></p>
+    <div id="orders"></div>
+</main>
+
+<script>
+function escapeHtml(value) {
+    const element = document.createElement("div");
+    element.textContent = String(value);
+    return element.innerHTML;
+}
+
+async function loadOrders() {
+    try {
+        const response = await fetch("/api/fulfillment/orders");
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve orders");
+        }
+
+        const orders = await response.json();
+
+        document.getElementById("orders").innerHTML =
+            orders.map(order => `
+                <article class="panel">
+                    <h3>Order: ${escapeHtml(order._id)}</h3>
+                    <p>Customer: ${escapeHtml(order.customerName)}</p>
+                    <p>Status: <strong>${escapeHtml(order.status)}</strong></p>
+
+                    ${order.items.map(item => `
+                        <p>${escapeHtml(item.name)} × ${item.quantity}</p>
+                    `).join("")}
+
+                    <p>Total: $${Number(order.total).toFixed(2)}</p>
+
+                    ${order.status === "processing"
+                        ? `<button onclick="fulfill('${order._id}')">
+                               Fulfill Order
+                           </button>`
+                        : ""}
+                </article>
+            `).join("");
+
+    } catch (error) {
+        document.getElementById("message").textContent = error.message;
+    }
+}
+
+async function fulfill(id) {
+    const response = await fetch(
+        `/api/fulfillment/orders/${id}/fulfill`,
+        {method: "PATCH"}
+    );
+
+    document.getElementById("message").textContent =
+        response.ok ? "Order fulfilled!" : "Fulfillment failed.";
+
+    loadOrders();
+}
+
+async function exportOrders() {
+    const response = await fetch("/api/export", {
+        method: "POST"
+    });
+
+    document.getElementById("message").textContent =
+        response.ok ? "Analytics data exported to Azure Storage."
+                    : "Export failed.";
+}
+
+loadOrders();
+setInterval(loadOrders, 5000);
+</script>
+
+</body>
+</html>
