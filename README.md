@@ -370,4 +370,4 @@ Implementation of the code, creation of the application code for this situation,
 
 ## 11. Manager Pitch Video
 
-YouTube Video: [Youtube Video Link](https://youtu.be/LYfpRE6di0o)
+YouTube Video: [Youtube Video Link](https://youtu.be/e-y1Yd_MMqk)
