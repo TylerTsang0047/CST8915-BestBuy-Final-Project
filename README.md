@@ -49,9 +49,9 @@ Azure Synapse Analytics.
 
 | Component | Source Code | Docker Hub Image | 
 |---|---|---|---|
-| Store Web | [Source](./store-web) | [Image](https://hub.docker.com/repository/docker/tylertsang442/bestbuy-store-web/general) | 
-| Order Service | [Source](./order-service) | [Image](https://hub.docker.com/repository/docker/tylertsang442/bestbuy-order-service/general) | 
-| Fulfillment Service | [Source](./fulfillment-service) | [Image](https://hub.docker.com/repository/docker/tylertsang442/bestbuy-fulfillment-service/general) | 
+| Store Web | [Source](./store-web) | [Image](https://hub.docker.com/repository/docker/tylertsang442/bestbuy-store-web/general) | [Run](https://github.com/TylerTsang0047/CST8915-BestBuy-Final-Project/actions/runs/49062685297/job/150917746402K) |
+| Order Service | [Source](./order-service) | [Image](https://hub.docker.com/repository/docker/tylertsang442/bestbuy-order-service/general) | [Run](https://github.com/TylerTsang0047/CST8915-BestBuy-Final-Project/actions/runs/49062685297/job/150917746316) |
+| Fulfillment Service | [Source](./fulfillment-service) | [Image](https://hub.docker.com/repository/docker/tylertsang442/bestbuy-fulfillment-service/general) | [Run](https://github.com/TylerTsang0047/CST8915-BestBuy-Final-Project/actions/runs/49062685297/job/150917746519) |
 
 GitHub Actions uses a matrix strategy to independently build and
 publish Docker images for each application component.
@@ -132,7 +132,8 @@ The following results are expected from the controlled test dataset.
 
 ### Actual Results and Verification
 
-REPLACE_WITH_ACTUAL_SYNAPSE_RESULTS
+![Orders CSV](screenshots/09-orders-csv.png)
+![Orders SQL](screenshots/10-orders-sql.png)
 
 The results are verified by comparing the Synapse query output against
 the quantities, prices and fulfillment statuses of the original orders.
@@ -303,11 +304,14 @@ using Kubernetes.
 
 **Error encountered:**
 
-REPLACE_WITH_ACTUAL_KUBERNETES_ERROR
+![Kubernetes Error](screenshots/03-kubernetes-error.png)
+![Kubernetes Error](screenshots/04-kubernetes-error.png)
+![Kubernetes Error](screenshots/05-kubernetes-error.png)
+![Kubernetes Error](screenshots/06-kubernetes-error.png)
 
 **Troubleshooting performed:**
 
-REPLACE_WITH_ACTUAL_TROUBLESHOOTING_STEPS
+Attempted to fix using multiple different regions and VMs. in addition to this, attempted to create the kubernetes cluster with the Azure CLI.
 
 **Alternative solution:**
 
@@ -318,18 +322,6 @@ Azure-managed services.
 The Kubernetes manifests are included in the repository, but the
 AKS deployment remains unresolved.
 
-### Dockerfile Build Error
-
-Docker Compose and GitHub Actions encountered the following error:
-
-```text
-failed to read dockerfile: open Dockerfile: no such file or directory
-```
-
-The troubleshooting approach involved checking Dockerfile locations,
-filename capitalization and Docker build contexts.
-
-Status: REPLACE_WITH_ACTUAL_STATUS
 
 ### GitHub Push Protection
 
@@ -345,7 +337,6 @@ The corrective approach involved replacing credentials with
 placeholders, excluding sensitive files through `.gitignore`
 and removing credentials from the unpushed commit history.
 
-Status: REPLACE_WITH_ACTUAL_STATUS
 
 ## 9. Starter Code and Modifications
 
